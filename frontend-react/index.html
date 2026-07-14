@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Recruiter Intelligence Engine</title>
+    <script>
+      // Global error interceptor to display crash reports on-screen
+      window.onerror = function(message, source, lineno, colno, error) {
+        const div = document.createElement('div');
+        div.style.padding = '20px';
+        div.style.background = '#fef2f2';
+        div.style.color = '#991b1b';
+        div.style.border = '2px solid #ef4444';
+        div.style.margin = '20px';
+        div.style.borderRadius = '12px';
+        div.style.fontFamily = 'monospace';
+        div.style.fontSize = '12px';
+        div.style.lineHeight = '1.5';
+        div.innerHTML = '<h3 style="margin-top:0;font-size:16px;">🚨 Browser Runtime Exception Detected:</h3>' +
+                        '<p><strong>Message:</strong> ' + message + '</p>' +
+                        '<p><strong>File:</strong> ' + source + ' (Line ' + lineno + ')</p>' +
+                        '<pre style="background:#fee2e2;padding:10px;border-radius:6px;overflow-x:auto;">' + (error && error.stack ? error.stack : '') + '</pre>';
+        document.body.insertBefore(div, document.body.firstChild);
+        return false;
+      };
+      window.onunhandledrejection = function(event) {
+        const message = event.reason && event.reason.message ? event.reason.message : 'Unhandled Promise Rejection';
+        const stack = event.reason && event.reason.stack ? event.reason.stack : '';
+        window.onerror(message, 'Promise', 0, 0, { stack });
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
